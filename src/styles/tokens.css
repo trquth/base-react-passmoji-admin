@@ -1,0 +1,35 @@
+:root {
+  --navy-900: #142840;
+  --navy-700: #1e3a5f;
+  --navy-50: #e6edf5;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #12151c;
+  --text-2: #474d59;
+  --text-muted: #5b6270;
+  --border: #e3e6eb;
+  --border-input: #c9ced6;
+  --border-btn: #d3d7de;
+  --success: #116b3d;
+  --success-bg: #e6f4ec;
+  --warning: #a15c07;
+  --warning-bg: #fdf3e2;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  --danger-border: #f1c4bf;
+  --neutral-bg: #eef0f3;
+  --scrim: rgba(18, 21, 28, 0.55);
+  --disabled-grey: #8a919e;
+  --white: #ffffff;
+  --on-navy-muted: #c9d4e3;
+  --switch-off: #b8bec8;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --tap: 44px;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

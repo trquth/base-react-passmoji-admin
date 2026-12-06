@@ -1,0 +1,8 @@
+schema: spec-driven
+
+context: |
+  A change is named `<type>-<capability>-<MM-YY>` (type: feat, fix, refactor, perf, style, docs, test, chore;
+  date = month and year it was opened), for example `feat-user-tokens-11-26`. Its spec is
+  `specs/<capability>/spec.md`, where the capability is a stable kebab-case noun phrase with no type and no date
+  (`user-tokens`, `passcode-login`). An update that only modifies an archived capability uses MODIFIED
+  requirements. Full rule: "Spec naming" in AGENTS.md. Write artifacts in English.
