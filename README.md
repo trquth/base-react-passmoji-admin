@@ -1,6 +1,8 @@
 # Passmoji Admin
 
-Admin console for Passmoji (emoji-token sign-in). Specs live in `openspec/`.
+Admin console for Passmoji (emoji-token sign-in). Specs live in `openspec/changes/`; project rules in `AGENTS.md` and `docs/ai-rules/`.
+
+> **Being rebuilt.** The specs were rewritten (12-26) for the stack and layout of `base-react-piclingo-admin` (pnpm 12, React 19, Tailwind v4, shadcn). The first change, `feat-design-system-12-26`, replaces the code below and this README. Until then the commands below run the previous build (npm, React 18).
 
 ```
 npm install
@@ -29,4 +31,4 @@ No API? Run on the in-memory mock instead: `VITE_USE_MOCK=1 npm run dev` (data r
 - Admin sign-in: `/login`. End-user sign-in for an app: `/login?app=<clientId>`, for example `pm_lexigram990_2c8e04` from the demo data.
 - Live tests: `API_URL=http://localhost:3000 npm run e2e:live` (needs the demo-seeded API; it changes and restores some settings and leaves a few test users and IPs behind).
 - Production: the API does not enable CORS, so serve the admin and `/api` from one origin (reverse proxy) or enable CORS on the API.
-- Structure and conventions: `openspec/project.md`.
+- Structure and conventions: `docs/ai-rules/architecture.md`.
