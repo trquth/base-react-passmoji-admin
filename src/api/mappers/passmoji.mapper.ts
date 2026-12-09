@@ -5,7 +5,7 @@ import type { IpDto, IpListResponseDto } from "~/api/dtos/responses/ip-response.
 import type { AdminAccountDto, CreatedAdminResponseDto } from "~/api/dtos/responses/admin-response.model";
 import type { AdminModel, AdminSignInResult } from "~/models/auth/auth.model";
 import type { CreatedUserModel, NewTokenModel, TokenLogEntry, UserListModel, UserModel } from "~/models/users/user.model";
-import type { AppModel, AppScope, CreatedAppModel } from "~/models/apps/app.model";
+import type { AppModel, AppPlatform, AppScope, CreatedAppModel } from "~/models/apps/app.model";
 import type { IpListModel, IpModel } from "~/models/security/ip.model";
 import type { AdminAccountModel, CreatedAdminModel } from "~/models/admins/admin-account.model";
 
@@ -27,7 +27,7 @@ export const newTokenToModelMapper = (d: NewTokenResponseDto): NewTokenModel => 
 export const createdUserToModelMapper = (d: CreatedUserResponseDto): CreatedUserModel => ({ user: userDtoToModelMapper(d.user), token: d.token, expiresAt: d.expiresAt ? new Date(d.expiresAt) : undefined });
 export const tokenLogToModelMapper = (d: TokenLogDto): TokenLogEntry => ({ userId: d.userId, email: d.email, channel: d.channel, sentAt: new Date(d.sentAt), expiresAt: new Date(d.expiresAt), masked: d.masked });
 
-export const appDtoToModelMapper = (d: AppDto): AppModel => ({ id: d.id, name: d.name, platform: d.platform, clientId: d.clientId, redirectUri: d.redirectUri, scopes: d.scopes as AppScope[], enabled: d.enabled, createdAt: new Date(d.createdAt) });
+export const appDtoToModelMapper = (d: AppDto): AppModel => ({ id: d.id, name: d.name, platforms: [d.platform as AppPlatform], clientId: d.clientId, redirectUri: d.redirectUri, scopes: d.scopes as AppScope[], enabled: d.enabled, createdAt: new Date(d.createdAt) });
 export const createdAppToModelMapper = ({ secret, ...app }: CreatedAppResponseDto): CreatedAppModel => ({ app: appDtoToModelMapper(app), secret });
 
 export const ipDtoToModelMapper = (d: IpDto): IpModel => ({ ...d, lastAttemptAt: date(d.lastAttemptAt), blockedUntil: date(d.blockedUntil) });

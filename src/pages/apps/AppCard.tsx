@@ -3,7 +3,7 @@ import { WSwitch } from "@/components/common/switch";
 import { WBadge } from "@/components/common/badge";
 import { WButton } from "@/components/common/button";
 import { AppIcons } from "~/constants/app-icons";
-import { appLetter, scopeLabel } from "~/utils/app-view.util";
+import { appLetter, platformLabel, scopeLabel } from "~/utils/app-view.util";
 import { cn } from "~/components/common/shadcn";
 import type { AppModel } from "~/models/apps/app.model";
 
@@ -15,7 +15,7 @@ export const AppCard: FC<{
       <span aria-hidden="true" className={cn("flex size-11 flex-none items-center justify-center rounded-xl text-[20px] font-bold text-white", app.enabled ? "bg-(--color-w-accent)" : "bg-(--color-w-disabled-tile)")}>{appLetter(app.name)}</span>
       <div className="min-w-0 flex-1">
         <h2 id={`app-${app.id}`} className="truncate text-[17px] font-semibold">{app.name}</h2>
-        <div className="text-[13px] text-(--color-w-muted)">{app.platform}</div>
+        <div className="text-[13px] text-(--color-w-muted)">{platformLabel(app.platforms)}</div>
       </div>
       <WSwitch checked={app.enabled} onChange={() => onToggle(app)} label={`Sign-in with Passmoji for ${app.name}`} />
     </div>

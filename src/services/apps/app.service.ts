@@ -1,5 +1,5 @@
 import type { IAppRepository } from "~/repositories/types/repositories";
-import type { AppModel, AppScope, NewAppInput } from "~/models/apps/app.model";
+import type { AppModel, AppPlatform, AppScope, NewAppInput } from "~/models/apps/app.model";
 
 const BLOCKED_SCHEMES = ["http", "javascript", "data", "file", "vbscript", "about"];
 export const UNSAFE_REDIRECT = "Use an https:// address or the app's own scheme. Plain http:// is not safe.";
@@ -17,10 +17,11 @@ export class AppService {
   }
 
   /** The first problem in the design's order, or null */
-  static validateNewApp(input: { name: string; redirectUri: string; scopes: AppScope[] }): string | null {
+  static validateNewApp(input: { name: string; redirectUri: string; platforms: AppPlatform[]; scopes: AppScope[] }): string | null {
     if (!input.name.trim()) return "Enter the app name.";
     const redirect = AppService.validateRedirect(input.redirectUri);
     if (redirect) return redirect;
+    if (input.platforms.length === 0) return "Pick at least one platform.";
     if (input.scopes.length === 0) return "Pick at least one thing the app can read.";
     return null;
   }

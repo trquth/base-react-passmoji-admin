@@ -26,3 +26,7 @@
 - [x] 4.1 Fixtures: admin passcodes as strings, created admin without `lastSignInAt`/`you`
 - [x] 4.2 `openspec/api/swagger.snapshot.json`, `pnpm api:snapshot` and the contract test
 - [x] 4.3 Smoke run opens "Add admin" and the new-passcode confirm and uses the filters, then runs against the live API
+
+## 5. Design update 12-09
+
+- [x] 5.1 `apps.spec.ts`: platform picker journeys (default Web, All platforms, none picked, card text); `users.spec.ts`: "Token, 20 emojis"; `settings.spec.ts`: "Passcode, 20 emojis"; the mock returns one `platform`, as the API does

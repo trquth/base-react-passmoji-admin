@@ -10,6 +10,8 @@ export interface OnceSecretModalProps {
   description?: ReactNode;
   /** 20 emojis for a token or passcode */
   emojis?: string[];
+  /** Names the emoji group: "Token" for a user token, "Passcode" (default) for an admin passcode */
+  codeKind?: "Passcode" | "Token";
   /** A client secret, shown in a mono box */
   secretText?: string;
   secretLabel?: string;
@@ -33,9 +35,9 @@ export interface OnceSecretModalProps {
 }
 
 /** Shows a secret once. The secret lives only in these props; Escape never closes this modal. */
-export const OnceSecretModalWrapper: FC<OnceSecretModalProps> = memo(({ open, title, description, emojis, secretText, secretLabel, replacedNote, onlyTime, onlyTimeAsNote, copyLabel = "Copy", onCopy, primaryLabel, primaryIcon, primaryPending, onPrimary, closable, onClose, error }) => (
+export const OnceSecretModalWrapper: FC<OnceSecretModalProps> = memo(({ open, title, description, emojis, codeKind, secretText, secretLabel, replacedNote, onlyTime, onlyTimeAsNote, copyLabel = "Copy", onCopy, primaryLabel, primaryIcon, primaryPending, onPrimary, closable, onClose, error }) => (
   <ModalWrapper open={open} onClose={onClose ?? onPrimary} title={title} description={description} width={520} showClose={closable} escapable={false}>
-    {emojis && <WEmojiGrid emojis={emojis} />}
+    {emojis && <WEmojiGrid emojis={emojis} kind={codeKind} />}
     {secretText !== undefined && (
       <div className="flex flex-col gap-1.5">
         {secretLabel && <span className="text-[14px] font-medium">{secretLabel}</span>}

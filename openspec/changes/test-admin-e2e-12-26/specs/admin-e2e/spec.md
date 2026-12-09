@@ -104,6 +104,17 @@ The system SHALL keep a committed snapshot of the API's Swagger operations (meth
 - **WHEN** a repository sends a body field the snapshot does not list, or a path it does not contain
 - **THEN** the contract test fails naming the method and path
 
+### Requirement: Apps platforms and labels
+The suite SHALL cover the design update of 12-09: the Add app platform picker, the card's platforms line, and the accessible names of token and passcode emoji groups.
+
+#### Scenario: Platform picker
+- **WHEN** a test opens Add app
+- **THEN** Web is on; "All platforms" turns all four on and off; with none on, "Add app" shows "Pick at least one platform." and sends nothing; with macOS app and Web on, the request carries `platform: "macOS app"` (the first in order, **Blocked on API**) and the new card shows the platform the API returned
+
+#### Scenario: Emoji group names
+- **WHEN** a token modal and an admin passcode modal are open
+- **THEN** their emoji groups are named "Token, 20 emojis" and "Passcode, 20 emojis"
+
 ### Requirement: Smoke run
 The suite SHALL have a smoke project that signs in to a real, demo-seeded API, opens Users, Apps, Security and Settings, and signs out, without changing any data.
 

@@ -19,7 +19,7 @@ The system SHALL put every signed-in page beside a 240px sticky, full-height sid
 
 #### Scenario: Version
 - **WHEN** `GET /health` answers 200 `{status: "ok", version: "0.3.0", db: "up"}`
-- **THEN** the footer says "Passmoji v0.3.0" (see `api-status`); until it answers, or when it fails, the line shows "Passmoji" with no version
+- **THEN** the footer says "Passmoji v0.3.0" (see `api-status`); until it answers, or when it fails, the line shows "Passmoji" with no version; the line has the tooltip "Passmoji version"
 
 #### Scenario: Admin name
 - **WHEN** `GET /admin/me` answers with the admin's name

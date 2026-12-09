@@ -47,7 +47,7 @@ test("adds a user with a token: no sendToken, token shown once, then sent by ema
   const token = page.getByRole("dialog", { name: "Token for Bao Ngo" });
   await expect(token).toBeVisible();
   await expect(token.getByText("bao.ngo@example.com · expires after 1 hour")).toBeVisible();
-  await expect(token.getByRole("group", { name: "Passcode, 20 emojis" }).locator("span")).toHaveCount(20);
+  await expect(token.getByRole("group", { name: "Token, 20 emojis" }).locator("span")).toHaveCount(20);
   expect((api.sent("POST", "/admin/users")[0].json as Record<string, unknown>).sendToken).not.toBe(true);
   expect(api.sent("POST", "/admin/users")[0].json).not.toHaveProperty("sendToken", true);
 

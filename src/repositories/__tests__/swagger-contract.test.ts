@@ -41,7 +41,7 @@ const CALLS: Array<[string, (a: ApiBase) => Promise<unknown>]> = [
   ["admin.remove", (a) => new AdminRepository(a).remove("id1", "p")],
   ["app.list", (a) => new AppRepository(a).list()],
   ["app.options", (a) => new AppRepository(a).options()],
-  ["app.create", (a) => new AppRepository(a).create({ name: "n", platform: "Web", redirectUri: "https://x.io/cb", scopes: ["profile"] })],
+  ["app.create", (a) => new AppRepository(a).create({ name: "n", platforms: ["Web"], redirectUri: "https://x.io/cb", scopes: ["profile"] })],
   ["app.setEnabled", (a) => new AppRepository(a).setEnabled("id1", false)],
   ["app.remove", (a) => new AppRepository(a).remove("id1")],
   ["app.rotateSecret", (a) => new AppRepository(a).rotateSecret("id1")],

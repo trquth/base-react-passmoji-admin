@@ -111,3 +111,7 @@ Each screen spec (`openspec/changes/*/specs/*/spec.md`) holds the exact copy and
 - **Apps** (`client-apps`): "Supported apps", summary line, a grid of app cards (`auto-fill, minmax(340px, 1fr)`).
 - **Security** (`ip-blocking`): auto-block banner with "Edit rules", search + "Filter by status", table IP address, Failed, Last attempt, Apps tried, Status, Actions.
 - **Settings** (`admin-settings`, `admin-accounts`): cards Tokens, Auto-block rules, Admin account, Admins, each saving on its own.
+
+## Apps platforms (design update 12-09)
+
+The Add app modal picks **one or more** platforms with toggle buttons (40px, `aria-pressed`, check icon when on): "All platforms", a 1px divider, then macOS app, Web, iOS, Android (Web on by default). A card shows "All platforms" or the picked ones joined with " · ". The API stores a single `platform`, so the first picked is sent (**Blocked on API**). Emoji groups are named "Token, 20 emojis" or "Passcode, 20 emojis". The Components board still uses old "access code" wording; the Users and Apps boards win.

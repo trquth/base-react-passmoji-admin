@@ -64,7 +64,7 @@ export const UsersPage: FC = memo(() => {
       <WOnceSecretModal
         open={!!a.tokenModal} title={`Token for ${a.tokenModal?.user.name ?? ""}`}
         description={a.tokenModal ? `${a.tokenModal.user.email} · expires after ${a.tokenModal.lifetime}` : undefined}
-        emojis={a.tokenModal?.token} replacedNote={a.tokenModal?.replaced ? "The previous token for this user no longer works." : undefined}
+        emojis={a.tokenModal?.token} codeKind="Token" replacedNote={a.tokenModal?.replaced ? "The previous token for this user no longer works." : undefined}
         onlyTime="This is the only time the full token is shown. Send it now or copy it somewhere safe." copyLabel="Copy token" onCopy={a.copyToken}
         primaryLabel="Send by email" primaryIcon={<AppIcons.SEND size={16} aria-hidden="true" />} primaryPending={a.tokenModal?.sending} onPrimary={a.send}
         closable onClose={a.closeToken} error={a.tokenModal?.error}

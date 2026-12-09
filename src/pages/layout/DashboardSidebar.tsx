@@ -47,7 +47,7 @@ export const DashboardSidebar: FC = memo(() => {
               <AppIcons.SIGN_OUT size={18} aria-hidden="true" />
             </button>
           </div>
-          <span className="font-mono-app text-[12px] text-(--color-w-sidebar-muted) max-[760px]:hidden">Passmoji{version ? ` v${version}` : ""}</span>
+          <span title="Passmoji version" className="font-mono-app text-[12px] text-(--color-w-sidebar-muted) max-[760px]:hidden">Passmoji{version ? ` v${version}` : ""}</span>
         </div>
       </aside>
       <WConfirmModal

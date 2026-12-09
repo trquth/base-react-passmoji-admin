@@ -154,7 +154,7 @@ The system SHALL provide the common `W*` components listed in `docs/ai-rules/des
 
 #### Scenario: Emoji grid
 - **WHEN** `WEmojiGrid` gets 20 emojis
-- **THEN** it shows them as 10 × 2 tiles (radius 9, emoji 22px) with the whole code as the accessible name, and five rows of four under 480px
+- **THEN** it shows them as 10 × 2 tiles (radius 9, emoji 22px) in a group named by the caller ("Token, 20 emojis" or "Passcode, 20 emojis"), and five rows of four under 480px
 
 #### Scenario: Masked code
 - **WHEN** `WMaskedCode` gets a code

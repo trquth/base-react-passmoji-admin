@@ -11,6 +11,10 @@ The system SHALL load `GET /admin/users?q&filter` on the Users page and show a t
 - **WHEN** the table is drawn
 - **THEN** the head is 600 `INK_SOFT` (padding 12/20 on the first and last column, 12/12 between), rows have a top border and 12px padding, Actions is right-aligned with 40px buttons ("Generate token" or "New token" with an icon, a red-outline "Revoke" only with an active token), and the status is a 12/600 badge
 
+#### Scenario: Token group name
+- **WHEN** a token modal shows the 20 emojis
+- **THEN** the emoji group's accessible name is "Token, 20 emojis" (an admin passcode's is "Passcode, 20 emojis")
+
 #### Scenario: Active token
 - **WHEN** an Owner sees a user with an active token, 42 minutes left and a masked token in `GET /admin/token-log`
 - **THEN** the row shows the masked token ("🚀🍉🔑 •••"), "in 42 min" and a green "Active token" badge

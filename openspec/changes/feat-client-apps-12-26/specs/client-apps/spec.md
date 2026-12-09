@@ -5,7 +5,7 @@ The system SHALL show Owners only (see `admin-accounts`' role limits; the API an
 
 #### Scenario: Card
 - **WHEN** an app is listed
-- **THEN** its card shows a 44px letter tile (navy when on, `DISABLED_TILE` when off), the name, the platform, a switch button (56 × 44 hit area, a 46 × 26 track with a 20px white knob, `aria-pressed`, `aria-label="Sign-in with Passmoji for {name}"`), a badge "Sign-in on" (green) or "Sign-in off" (grey), a 17/600 name in the card's `h2`, "Client ID" (12/600 `INK_SOFT`) in a mono 13px box on `GROUND` (radius 8, ellipsis) with a 44 × 40 copy button (`aria-label="Copy client ID for {name}"`), "Redirect address" with the link icon in mono, "Can read" chips ("Basic profile", "Email"; 12/500 on `ACCENT_SOFT`), and, under a top border at the card's foot, 40px "New secret" and red-outline "Remove" buttons
+- **THEN** its card shows a 44px letter tile (navy when on, `DISABLED_TILE` when off), the name, the platforms line ("All platforms" when all four are on, otherwise the picked ones in the order macOS app, Web, iOS, Android joined with " · "), a switch button (56 × 44 hit area, a 46 × 26 track with a 20px white knob, `aria-pressed`, `aria-label="Sign-in with Passmoji for {name}"`), a badge "Sign-in on" (green) or "Sign-in off" (grey), a 17/600 name in the card's `h2`, "Client ID" (12/600 `INK_SOFT`) in a mono 13px box on `GROUND` (radius 8, ellipsis) with a 44 × 40 copy button (`aria-label="Copy client ID for {name}"`), "Redirect address" with the link icon in mono, "Can read" chips ("Basic profile", "Email"; 12/500 on `ACCENT_SOFT`), and, under a top border at the card's foot, 40px "New secret" and red-outline "Remove" buttons
 
 #### Scenario: Demo data
 - **WHEN** the page loads from the demo-seeded API
@@ -20,11 +20,25 @@ The system SHALL show Owners only (see `admin-accounts`' role limits; the API an
 - **THEN** the "All apps connected" illustration, "No apps yet" (17/600), "Add your first app to let people sign in to it with a Passmoji code." and a primary "Add app" show in a card (see `feedback-ui`)
 
 ### Requirement: Add app
-The system SHALL open a modal (max 480px) from "+ Add app" that checks the app in this order and shows the first problem in an amber alert: "Enter the app name.", "Use an https:// address or the app's own scheme. Plain http:// is not safe.", "Pick at least one thing the app can read." The API's messages show in the same alert: the error `message`, or for a 422 `VALIDATION_ERROR` the first `details` issue.
+The system SHALL open a modal (max 480px) from "+ Add app" that checks the app in this order and shows the first problem in an amber alert: "Enter the app name.", "Use an https:// address or the app's own scheme. Plain http:// is not safe.", "Pick at least one platform.", "Pick at least one thing the app can read." (the board also checks a duplicate name on the page; here the API does it and its message shows, see below) The API's messages show in the same alert: the error `message`, or for a 422 `VALIDATION_ERROR` the first `details` issue.
 
 #### Scenario: Fields
 - **WHEN** the modal opens
-- **THEN** it has "App name"; "Platform" (macOS app, Web, iOS, Android as a choice group, Web selected); "Redirect address" (mono, placeholder "https://your-app.com/auth/callback", hint "Where Passmoji sends people after they sign in. Use https:// or your app's own scheme, like dicto://"); "The app can read" (Basic profile, Email, both checked); and Cancel / "Add app"
+- **THEN** it has "App name"; "Platforms" with the hint "Pick one or more" (12px, muted) on the same line, then toggle buttons (40px high, radius 10, `aria-pressed`, a check icon when on): "All platforms", a 1px `BORDER` divider, and macOS app, Web, iOS, Android, with Web on; "Redirect address" (mono, placeholder "https://your-app.com/auth/callback", hint "Where Passmoji sends people after they sign in. Use https:// or your app's own scheme, like dicto://"); "The app can read" (Basic profile, Email, both checked); and Cancel / "Add app"
+
+#### Scenario: Platforms
+- **WHEN** the admin taps "All platforms"
+- **THEN** all four platform buttons turn on and "All platforms" shows its check; tapping it again turns all four off
+- **WHEN** the admin turns one platform off while all were on, or on while some were off
+- **THEN** "All platforms" is on only while all four are on, and the picked platforms keep the order macOS app, Web, iOS, Android
+
+#### Scenario: No platform
+- **WHEN** every platform is off and the admin taps "Add app" (and the name and redirect address are fine)
+- **THEN** the amber alert says "Pick at least one platform." and nothing is sent
+
+#### Scenario: Several platforms, blocked on API
+- **WHEN** the admin picks more than one platform and adds the app
+- **THEN** **Blocked on API:** the API stores one `platform` per app (`POST /admin/apps` takes a single value and the database allows only `macOS app`, `Web`, `iOS` or `Android`), so the page sends the first picked platform in the order macOS app, Web, iOS, Android, the card shows the platform the API returns, and the other picks are not saved; the repository holds this in one place so a `platforms` list can replace it without changing the page
 
 #### Scenario: Added
 - **WHEN** a valid app is added

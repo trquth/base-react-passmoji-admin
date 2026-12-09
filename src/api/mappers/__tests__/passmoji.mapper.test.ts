@@ -24,6 +24,10 @@ describe("mappers", () => {
     expect(r.admin).toMatchObject({ lastSignInAt: null, you: false });
     expect(adminPasscodeToCodeMapper(passcode)).toHaveLength(20);
   });
+  it("wraps the API's single platform in a list", () => {
+    const r = createdAppToModelMapper({ id: "1", name: "n", platform: "iOS", clientId: "pm_n_abc123", redirectUri: "https://x", scopes: ["profile"], enabled: true, createdAt: "2026-01-01T00:00:00Z", secret: "s" });
+    expect(r.app.platforms).toEqual(["iOS"]);
+  });
   it("maps IP rows and counts", () => {
     const r = ipListToModelMapper({ items: [{ ip: "1.2.3.4", state: "watch", fails: 1, limit: 5, lastAttemptAt: null, apps: [], note: "", blockedUntil: null }], counts: { all: 1, blocked: 0, watch: 1, trusted: 0 } });
     expect(r.items[0].lastAttemptAt).toBeNull();

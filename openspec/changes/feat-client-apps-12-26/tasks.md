@@ -12,9 +12,14 @@
 - [x] 2.3 `AddAppModal` (show the API's message or first `details` issue in the alert: "Use 60 characters or fewer.", "An app with this name already exists.", "Pick macOS app, Web, iOS or Android."), `AppSecretModal` (new and rotated), `DisableAppModal`, `RotateSecretModal`, `RemoveAppModal`; "Could not copy." toast for Client ID and secret copy failures
 - [x] 2.4 Empty state, skeleton cards, load error with Retry
 
-## 3. Checks and docs
+## 3. Platforms (design update 12-09)
 
-- [ ] 3.1 Compare with Apps boards 1 to 9 at 1280px and 390px against the demo-seeded API
-- [x] 3.2 Unit test the redirect rule with `https://a.b/c`, `dicto://callback`, `http://a.b`, `javascript://x`, `file:///etc`
-- [x] 3.3 Docs: update `docs/ai-rules/architecture.md` if the routes or shapes differ
-- [x] 3.4 `pnpm compile && pnpm test && pnpm build`
+- [x] 3.1 `AppModel.platforms` and `NewAppInput.platforms` (list); `AppService.validateNewApp` adds "Pick at least one platform." (name, redirect, platforms, scopes); `platformLabel` ("All platforms" or joined with " · "); the single shim in `AppService.add` sends the first picked platform in canonical order (**Blocked on API**), with tests
+- [x] 3.2 `AddAppModal`: "Platforms" multi-select with "Pick one or more", "All platforms" toggle, divider and four toggle buttons (a multi mode on the existing choice group); `AppCard` shows `platformLabel`
+
+## 4. Checks and docs
+
+- [ ] 4.1 Compare with Apps boards 1 to 9 at 1280px and 390px against the demo-seeded API
+- [x] 4.2 Unit test the redirect rule with `https://a.b/c`, `dicto://callback`, `http://a.b`, `javascript://x`, `file:///etc`
+- [x] 4.3 Docs: update `docs/ai-rules/architecture.md` if the routes or shapes differ
+- [x] 4.4 `pnpm compile && pnpm test && pnpm build`

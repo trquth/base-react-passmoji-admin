@@ -3,9 +3,12 @@ import type { IAppRepository } from "~/repositories/types/repositories";
 import type { AppDto, AppOptionDto, CreatedAppResponseDto, NewSecretResponseDto } from "~/api/dtos/responses/app-response.model";
 import type { CreateAppRequestDto } from "~/api/dtos/requests/requests.model";
 import { appDtoToModelMapper, createdAppToModelMapper } from "~/api/mappers/passmoji.mapper";
-import type { NewAppInput } from "~/models/apps/app.model";
+import { APP_PLATFORMS, type AppPlatform, type NewAppInput } from "~/models/apps/app.model";
 
 type O = { signal?: AbortSignal };
+
+/** Blocked on API: it stores one platform per app, so the first pick (in the design's order) is the one sent */
+const firstPlatform = (picked: AppPlatform[]): string => APP_PLATFORMS.find((p) => picked.includes(p)) ?? "Web";
 
 export class AppRepository extends PassmojiApiRepository implements IAppRepository {
   async list() {
@@ -17,7 +20,7 @@ export class AppRepository extends PassmojiApiRepository implements IAppReposito
     return data;
   }
   async create(input: NewAppInput, o?: O) {
-    const body: CreateAppRequestDto = { name: input.name, platform: input.platform, redirectUri: input.redirectUri, scopes: input.scopes };
+    const body: CreateAppRequestDto = { name: input.name, platform: firstPlatform(input.platforms), redirectUri: input.redirectUri, scopes: input.scopes };
     const { data } = await this.api.request<CreatedAppResponseDto>("POST", "/admin/apps", body, o);
     return createdAppToModelMapper(data);
   }

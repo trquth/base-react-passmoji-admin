@@ -99,7 +99,7 @@ Base `VITE_API_URL`, default `/api`. In dev, Vite proxies `/api` to `VITE_API_PR
 
 - **User** — `name`, `email`, allowed `appIds`, token `state` active / none / revoked / expired, `expiresAt`, `soon` (10 minutes or less left).
 - **Token** (on the login page: "passcode") — 20 distinct emojis from a fixed set of 30, made by the API. One active token per user; a new one replaces the old one at once. Lifetime 15 min, 1 h or 24 h (Settings). Shown in full once; afterwards only masked (`🚀🍉🔑 •••`).
-- **App** — `name`, `platform` (macOS app, Web, iOS, Android), `clientId` (`pm_<slug>_<6hex>`), client secret (`pm_sk_<32hex>`, shown once), `redirectUri` (`https://` or the app's own scheme, never `http://`), `scopes` (profile, email), `enabled`.
+- **App** — `name`, `platform` (macOS app, Web, iOS, Android; one per app, while the design now lets an admin pick several, so the page sends the first picked and **Blocked on API** covers a `platforms` list), `clientId` (`pm_<slug>_<6hex>`), client secret (`pm_sk_<32hex>`, shown once), `redirectUri` (`https://` or the app's own scheme, never `http://`), `scopes` (profile, email), `enabled`.
 - **IP** — `state` watch / temp (blocked for a while) / perm (blocked permanently) / trusted, `fails` of `limit`, `lastAttemptAt`, `apps` tried, `note`, `blockedUntil`. Auto-block after `attempts` fails within `window` minutes, for `block` minutes, doubling each repeat when `escalate` is on. Trusted IPs are never counted.
 - **Admin** — `name`, `email`, `role` owner (everything) or admin (Users only), `lastSignInAt`. Signs in with their email and their own admin passcode.
 - **Admin passcode** — the 20-emoji code an admin signs in with. Making a new one signs out that admin's other sessions.
