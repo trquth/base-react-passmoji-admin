@@ -2,12 +2,12 @@
 
 ## Why
 
-The design lets more than one person run Passmoji Admin: each admin signs in with their email and their own passcode, and has a role (Owner or Admin). Boards "Settings · every view" 4 to 7 and "Login · 6 · Admin sign-in". The API now serves all of it (API sync 12-08: admin accounts with roles, email sign-in, `GET /admin/me`).
+The design lets more than one person run Passmoji Admin: each admin signs in with their email and their own passcode, and has a role (Owner or Admin). Boards "Settings · every view" 4 to 7 and "Login · 6 · Admin sign-in". The API serves all of it (admin accounts with roles, email sign-in, `GET /admin/me`); nothing here is blocked.
 
 ## What Changes
 
 - Settings › Admins card: list, role legend, Add admin (details, confirm with your passcode, passcode shown once, send by email), Remove admin.
-- Role limits: an Admin sees only Users.
+- Role limits: an Admin-role account sees Users and a reduced Settings (only its own Admin account card, see `admin-settings`); Apps and Security show a "can't open" state.
 - The signed-in admin's name and role from `GET /admin/me`; admin sign-in with email is in `admin-auth`.
 
 ## Capabilities
@@ -26,9 +26,8 @@ The design lets more than one person run Passmoji Admin: each admin signs in wit
   - `POST /admin/admins` `{name, email, role, ownerPasscode}` → `{admin, passcode}`
   - `POST /admin/admins/:id/passcode/send` → `{message}`
   - `DELETE /admin/admins/:id` `{ownerPasscode}` (204)
-  - `403 ADMIN_ROLE_REQUIRED` for an Admin calling Apps, Security or Settings routes
+  - `403 ADMIN_ROLE_REQUIRED` "Only the owner can open this part of Passmoji Admin." for an Admin-role account calling `/admin/apps*` (except `/admin/apps/options`), `/admin/security/*`, `GET /admin/settings`, `PUT /admin/settings/tokens`, `PUT /admin/settings/auto-block`, `/admin/admins*` or `/admin/token-log`
+  - Passcodes come back as one string (`POST /admin/admins`, `POST /admin/settings/admin-passcode`), user tokens as an array of 20 emojis (`POST /admin/users/:id/tokens`); the admin normalises both in one place.
 - Touches `app-shell` (name, nav by role), `admin-auth` (email on sign-in, `ADMIN_ROLE_REQUIRED`) and `passcode-login` (email sent).
 
-## Design sync (12-08)
-
-Settings boards 4 to 7 were compared with this spec: copy matches. Added from the boards: the red alerts in these modals, the avatar and badge colours by role, the table's exact values and the selected role card. API sync: the API shipped admin accounts on 12-08, so every **Blocked on API** mark is gone, the endpoints above replace the proposed ones (`/admin/me` instead of `/auth/me`, `ownerPasscode` instead of `confirmPasscode`, `ADMIN_ROLE_REQUIRED` instead of `FORBIDDEN`), and the API's error messages are specified.
+- Additions the boards do not draw: the "You can't open this page" state and "Sending passcode…".

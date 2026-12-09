@@ -2,7 +2,7 @@
 
 Admin console for Passmoji (emoji-passcode sign-in). Specs live in `openspec/changes/`; project rules in `AGENTS.md` and `docs/ai-rules/`.
 
-> **Being rebuilt.** The scaffold (pnpm 12, React 19, Vite 7, Tailwind v4 packages, shadcn config) follows `base-react-piclingo-admin`. Screens arrive one OpenSpec change at a time, starting with `feat-design-system-12-26`; for now the app shows a placeholder page.
+Built with pnpm 12, React 19, Vite 7, Tailwind v4 and shadcn, following `base-react-piclingo-admin`. Pages: Sign in, Users, Apps, Security, Settings. Apps, Security and Settings are owner-only.
 
 ## Run
 
@@ -16,6 +16,10 @@ pnpm test            # vitest
 pnpm build           # typecheck + tests + production build into dist/
 pnpm preview         # build, then serve dist/ on :4173
 pnpm manage          # interactive menu for the scripts above
+pnpm e2e             # browser tests (desktop + phone) against a mocked API
+pnpm e2e:screens     # screenshot tests, inside the Playwright Linux image (needs Docker)
+pnpm e2e:smoke       # read-only run against a real, demo-seeded API: E2E_API_URL, E2E_ADMIN_EMAIL, E2E_ADMIN_PASSCODE
+pnpm api:snapshot    # refresh openspec/api/swagger.snapshot.json from the running API (default http://localhost:3000/api/docs-json); a unit test checks every repository call against it
 ```
 
 Environment: `.env` holds the defaults (`VITE_ENV`, `VITE_APP_NAME`, `VITE_API_URL=/api`); override per mode in `.env.dev.local` / `.env.prod.local` (git-ignored).

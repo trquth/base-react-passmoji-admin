@@ -1,0 +1,281 @@
+{
+  "title": "Passmoji API",
+  "version": "0.1.0",
+  "operations": {
+    "DELETE /admin/admins/:id": {
+      "body": [
+        "ownerPasscode"
+      ],
+      "required": [
+        "ownerPasscode"
+      ],
+      "query": [],
+      "status": 204
+    },
+    "DELETE /admin/apps/:id": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 204
+    },
+    "DELETE /admin/security/ips/:ip/block": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "DELETE /admin/security/ips/:ip/trust": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 204
+    },
+    "DELETE /admin/users/:id/tokens/active": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/admins": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/apps": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/apps/options": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/me": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/security/ips": {
+      "body": [],
+      "required": [],
+      "query": [
+        "filter"
+      ],
+      "status": 200
+    },
+    "GET /admin/settings": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/token-log": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "GET /admin/users": {
+      "body": [],
+      "required": [],
+      "query": [
+        "filter",
+        "q"
+      ],
+      "status": 200
+    },
+    "GET /health": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "PATCH /admin/apps/:id": {
+      "body": [
+        "enabled"
+      ],
+      "required": [
+        "enabled"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "POST /admin/admins": {
+      "body": [
+        "email",
+        "name",
+        "ownerPasscode",
+        "role"
+      ],
+      "required": [
+        "email",
+        "name",
+        "ownerPasscode",
+        "role"
+      ],
+      "query": [],
+      "status": 201
+    },
+    "POST /admin/admins/:id/passcode/send": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "POST /admin/apps": {
+      "body": [
+        "name",
+        "platform",
+        "redirectUri",
+        "scopes"
+      ],
+      "required": [
+        "name",
+        "redirectUri",
+        "scopes"
+      ],
+      "query": [],
+      "status": 201
+    },
+    "POST /admin/apps/:id/secret": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "POST /admin/security/ips/:ip/block": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 200
+    },
+    "POST /admin/security/ips/trust": {
+      "body": [
+        "ip",
+        "note"
+      ],
+      "required": [
+        "ip"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "POST /admin/settings/admin-passcode": {
+      "body": [
+        "confirm"
+      ],
+      "required": [
+        "confirm"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "POST /admin/users": {
+      "body": [
+        "appIds",
+        "channel",
+        "email",
+        "name",
+        "sendToken"
+      ],
+      "required": [
+        "appIds",
+        "email",
+        "name"
+      ],
+      "query": [],
+      "status": 201
+    },
+    "POST /admin/users/:id/tokens": {
+      "body": [
+        "expiresIn"
+      ],
+      "required": [],
+      "query": [],
+      "status": 201
+    },
+    "POST /admin/users/:id/tokens/send": {
+      "body": [
+        "channel"
+      ],
+      "required": [
+        "channel"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "POST /auth/admin/signin": {
+      "body": [
+        "email",
+        "passcode"
+      ],
+      "required": [
+        "email",
+        "passcode"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "POST /auth/signin": {
+      "body": [
+        "clientId",
+        "email",
+        "passcode"
+      ],
+      "required": [
+        "clientId",
+        "email",
+        "passcode"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "POST /auth/signout": {
+      "body": [],
+      "required": [],
+      "query": [],
+      "status": 204
+    },
+    "PUT /admin/settings/auto-block": {
+      "body": [
+        "attempts",
+        "block",
+        "escalate",
+        "window"
+      ],
+      "required": [
+        "attempts",
+        "block",
+        "escalate",
+        "window"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "PUT /admin/settings/session": {
+      "body": [
+        "inactivity"
+      ],
+      "required": [
+        "inactivity"
+      ],
+      "query": [],
+      "status": 200
+    },
+    "PUT /admin/settings/tokens": {
+      "body": [
+        "lifetime"
+      ],
+      "required": [
+        "lifetime"
+      ],
+      "query": [],
+      "status": 200
+    }
+  }
+}

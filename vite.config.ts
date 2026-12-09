@@ -25,6 +25,8 @@ export default defineConfig({
   ],
   // /api goes to the Passmoji API (default port 3000); override with VITE_API_PROXY
   server: { proxy: { "/api": { target: process.env.VITE_API_PROXY ?? "http://localhost:3000", changeOrigin: true } } },
+  // `vite preview` (the smoke run) calls the real API through the same proxy, so CORS_ORIGINS needs no change
+  preview: { proxy: { "/api": { target: process.env.VITE_API_PROXY ?? "http://localhost:3000", changeOrigin: true } } },
   define: {
     "import.meta.env.VITE_APP_VERSION": JSON.stringify(version),
   },

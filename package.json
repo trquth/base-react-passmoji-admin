@@ -12,11 +12,17 @@
     "build": "./scripts/build-vite.sh",
     "build-dev": "./scripts/build-vite.sh dev",
     "preview": "./scripts/build-vite.sh prod --preview",
+    "sync-colors": "./scripts/sync-colors.sh",
     "compile": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
     "deploy": "./scripts/deploy-pages.sh",
     "deploy-dev": "./scripts/deploy-pages.sh dev",
-    "release": "./scripts/release.sh"
+    "release": "./scripts/release.sh",
+    "e2e": "playwright test --project desktop --project phone",
+    "e2e:ui": "playwright test --ui --project desktop --project phone",
+    "e2e:screens": "./scripts/e2e-docker.sh --grep @screens",
+    "e2e:smoke": "E2E_SMOKE=1 playwright test --project smoke",
+    "api:snapshot": "node scripts/api-snapshot.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.1.17",
@@ -45,6 +51,8 @@
     "vite": "7.3.6",
     "vite-plugin-svgr": "4.5.0",
     "vitest": "4.1.10",
-    "wrangler": "4.86.0"
+    "wrangler": "4.86.0",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1"
   }
 }

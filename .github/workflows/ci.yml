@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   verify:
-    name: Typecheck, test and build
+    name: Typecheck, test, e2e and build
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -48,6 +48,21 @@ jobs:
 
       - name: Unit tests
         run: pnpm test
+
+      # Desktop + phone journeys against the mocked API, with the screenshot tests, inside the
+      # Playwright Linux image (same version as @playwright/test). The real-API smoke run never runs here.
+      - name: E2E tests
+        run: ./scripts/e2e-docker.sh
+
+      - name: Upload e2e report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
 
       - name: Build
         run: pnpm exec vite build --mode prod
@@ -149,7 +164,7 @@ jobs:
             text="✅ 🎉 <b>Build succeeded</b>"$'\n'"🧩 Project: Passmoji Admin"$'\n'"🚀 Live: https://passmoji-admin.pages.dev"
           else
             if [ "$VERIFY_RESULT" != "success" ]; then
-              failed="Typecheck, test and build ($VERIFY_RESULT)"
+              failed="Typecheck, test, e2e and build ($VERIFY_RESULT)"
             else
               failed="Deploy to Cloudflare Pages ($DEPLOY_RESULT)"
             fi

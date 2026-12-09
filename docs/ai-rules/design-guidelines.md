@@ -37,6 +37,7 @@ Where a board hard-codes a number the API or Settings own ("paused for 15 minute
 | Danger (revoke, block, remove; error alerts in the admin-account modals and on sign-in) | `DANGER` on `DANGER_SOFT`; outline border `DANGER_LINE` | `#B42318` on `#FDECEA`; `#F1C4BF` |
 | Toast check icon | `TOAST_CHECK` | `#7FD3A6` |
 | Illustration accents | `ILLUSTRATION` / `ILLUSTRATION_SOFT` | `#8FB0D6` / `#DCE5F0` |
+| Skeleton base / shimmer highlight | `SKELETON` / `SKELETON_HIGHLIGHT` | `#E6E9EE` / `#F3F5F8` |
 | Modal scrim | `SCRIM` | `rgba(18,21,28,0.55)` |
 
 White text on `ACCENT` is 11.5:1. Text pairs above must stay at 4.5:1 or more; `src/constants/__tests__/app-colors.test.ts` enforces it. Use `AppColors`, `AppTextColors`, the style classes in `app-styles.ts` or `var(--color-w-*)` — never raw Tailwind palette colours or hex in components.
@@ -86,8 +87,10 @@ Feather-style strokes from `lucide-react`, 24 viewBox, stroke 2, drawn at 16–2
 
 - **App icon** "pattern 7": a 3 × 3 unlock pattern drawn 1-2-3-6-9, white strokes and dots on `ACCENT`, radius 14 on a 64 grid, a ring (r 7.5) on the start dot, active dots r 4.2, inactive dots r 2.6 at 40%. `public/brand/app-icon.svg` and the favicon.
 - **Logo** (sidebar, login panel): the same pattern inverted, white tile with navy strokes, no start ring, beside "Passmoji **Admin**" (sidebar) or "Passmoji" (login).
-- **Brand loader**: the "7" draws itself (`pm-draw`, 2.2 s, dots 0.3 s apart), 64px in the loading modal. Static under reduced motion.
-- **Spot illustrations** (160 × 120): sent, expired, failed, welcome, nousers, noresults, connected, signedout, newdevice, plus 56px confirm minis and the login hourglass and shield. SVG components in `components/brand/SpotIllustrations.tsx`; copy them from the Icons board, don't redraw.
+- **Brand loader**: the "7" draws itself (`pm-draw`, 2.2 s, dots 0.3 s apart), 72px alone and 64px in the loading modal. Static under reduced motion.
+- **Loading primitives** (`feat-design-system`): `WSpinner` (24 / 16px, track `ACCENT_SOFT`, arc `ACCENT`, 0.8 s), `WProgress` (4px moving bar, or 8px filled bar with `aria-valuenow`), `WSkeleton` (1.4 s shimmer, shaped like the real layout).
+- **Spot illustrations** (160 × 120): in use are sent, expired, failed, noresults and connected; welcome, nousers, signedout and newdevice are "Planned" on the Icons board and are added by the change that first shows them. Also 56px confirm minis and the login hourglass and shield. SVG components in `components/brand/SpotIllustrations.tsx`; copy them from the Icons board, don't redraw.
+- The Icons board's "In use / Planned" flags are not authoritative (the sidebar icons and Eye / Eye-off are drawn by screens but not flagged); `AppIcons` names every icon a screen board draws.
 
 ## Shell
 
@@ -97,7 +100,7 @@ Page top: h1 + one sentence on the left, the primary action on the right.
 
 ## Common Components
 
-`WButton` (primary, dark, secondary, danger, danger-outline, ghost; `pending` swaps the label for an -ing verb and a spinner, keeps the width and blocks double clicks), `WIconButton`, `WField` / `WInput` / `WSelect` / `WCheckbox` / `WRadioCard` / `WChoiceGroup` (toggle buttons with `aria-pressed`), `WSwitch`, `WSearch`, `WSegmented` (filter with counts), `WBadge` (success, warning, danger, danger-solid, neutral, accent, accent-solid), `WLetterChip` (app letter with a tooltip), `WAvatar`, `WEmojiGrid` (20 tiles, 10 × 2), `WMaskedCode`, `WCopyField`, `WTable`, `WCard` (with a save footer), `WPageHeader`, `WInfoBanner`, `WFormAlert`, `WSkeleton`, `WModal`, `WConfirmModal`, `WOnceSecretModal`, `WLoadingModal`, `WEmptyState`, `showToast`.
+`WButton` (primary, dark, secondary, danger, danger-outline, ghost; `pending` swaps the label for an -ing verb and a spinner, keeps the width and blocks double clicks), `WIconButton`, `WField` / `WInput` / `WSelect` / `WCheckbox` / `WRadioCard` / `WChoiceGroup` (toggle buttons with `aria-pressed`), `WSwitch`, `WSearch`, `WSegmented` (filter with counts), `WBadge` (success, warning, danger, danger-solid, neutral, accent, accent-solid), `WLetterChip` (app letter with a tooltip), `WAvatar`, `WEmojiGrid` (20 tiles, 10 × 2), `WMaskedCode`, `WCopyField`, `WTable`, `WCard` (with a save footer), `WPageHeader`, `WInfoBanner`, `WFormAlert`, `WSpinner`, `WProgress`, `WSkeleton`, `WModal`, `WConfirmModal`, `WOnceSecretModal`, `WLoadingModal`, `WOutcomeModal`, `WEmptyState`, `showToast`.
 
 ## Screens
 

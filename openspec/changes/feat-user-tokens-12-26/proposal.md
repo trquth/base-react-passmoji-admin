@@ -17,10 +17,9 @@ The admin's main job: add people, give each a sign-in token, and revoke a token 
 
 ## Impact
 
-- Adds user and token DTOs, mappers (with tests), `IUserRepository`, `UserRepository`, `UserService` (validators, masks from the sent log), `use-users`, `use-user-actions`, `pages/users/*`.
-- Uses `GET /admin/users`, `POST /admin/users`, `POST /admin/users/:id/tokens`, `POST /admin/users/:id/tokens/send`, `DELETE /admin/users/:id/tokens/active`, `GET /admin/token-log`, `GET /admin/apps/options` (app chips and checkboxes; both roles), `GET /admin/settings` (lifetime text).
-- Depends on `feedback-ui`, `app-shell`, `admin-auth`.
-
-## Design sync (12-08)
-
-Every Users board (1 to 8) was compared with this spec: copy, columns, modals and toasts already match. Added: the revoked row's token cell, the masked token sizes, the tinted filter count pills and the copy toasts; "No users yet" is recorded as an addition. API sync: app names now come from `GET /admin/apps/options`, which Admin-role sessions may call; `GET /admin/token-log` is owner-only, so Admin-role sessions show "Hidden" for active tokens (**Blocked on API** until the user list carries the mask).
+- Adds the `nousers` illustration to `SpotIllustrations` (copied from the Icons board), user and token DTOs, mappers (with tests), `IUserRepository`, `UserRepository`, `UserService` (validators, masks from the sent log), `use-users`, `use-user-actions`, `pages/users/*`.
+- Uses `GET /admin/users`, `POST /admin/users`, `POST /admin/users/:id/tokens`, `POST /admin/users/:id/tokens/send`, `DELETE /admin/users/:id/tokens/active`, `GET /admin/token-log`, `GET /admin/apps/options` (app chips and checkboxes; both roles). It does not call `GET /admin/settings` (owner-only): the "expires after …" text comes from the generate answer's `expiresAt`.
+- Adding a user with a token is two calls, `POST /admin/users` without `sendToken` and then `POST /admin/users/:id/tokens`, because `sendToken` makes the API email the token at once and drop the held code, so "Send by email" in the token modal would fail.
+- The clock icon follows the API's `soon` flag (10 minutes or less left; pending API change `fix-user-management-token-expiry-12-26`).
+- Depends on `feedback-ui`, `app-shell`, `admin-auth`, `admin-accounts` (the role, to skip the sent log).
+- **Blocked on API**: the masked token for Admin-role sessions (`GET /admin/token-log` is owner-only); those sessions show "Hidden" for active tokens.

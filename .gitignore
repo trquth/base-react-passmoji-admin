@@ -36,3 +36,9 @@ blob-report
 # Personal Claude Code settings
 .claude/settings.local.json
 
+
+# Playwright
+/test-results
+/playwright-report
+/dist-e2e
+/dist-smoke

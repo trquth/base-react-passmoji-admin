@@ -28,7 +28,7 @@ Where the design and the API disagree: **look and copy come from the design; beh
 
 ## Spec-driven changes (OpenSpec)
 
-Features live in `openspec/`: one change and one spec per feature (`openspec/changes/<name>/specs/<name>/spec.md`). Flow: propose, user confirms, apply (`/openspec-apply-change`), user reviews, archive. Coding rules stay in `docs/ai-rules/`.
+Features live in `openspec/`: one change and one spec per feature (`openspec/changes/<change>/specs/<capability>/spec.md`). Flow: propose, user confirms, apply (`/openspec-apply-change`), user reviews, archive. Coding rules stay in `docs/ai-rules/`.
 
 ### Spec naming
 
