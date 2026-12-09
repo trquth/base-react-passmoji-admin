@@ -24,11 +24,13 @@ Where the design and the API disagree: **look and copy come from the design; beh
 >
 > **After finishing one OpenSpec change, stop and wait for the user's review before starting the next.**
 >
+> **Do not archive a change until the latest verdict in its `review.md` is Pass (or Pass with notes).** Run `/openspec-review-change` first.
+>
 > **Secrets are shown once.** User tokens, client secrets and admin passcodes MUST NOT be written to storage, stores, logs, URLs or test snapshots.
 
 ## Spec-driven changes (OpenSpec)
 
-Features live in `openspec/`: one change and one spec per feature (`openspec/changes/<change>/specs/<capability>/spec.md`). Flow: propose, user confirms, apply (`/openspec-apply-change`), user reviews, archive. Coding rules stay in `docs/ai-rules/`.
+Features live in `openspec/`: one change and one spec per feature (`openspec/changes/<change>/specs/<capability>/spec.md`). Flow: propose, user confirms, apply (`/openspec-apply-change`), **review (`/openspec-review-change`)**, user reads the report, archive. The review checks the code against the change's spec and the project rules, runs the gates (`openspec validate`, `pnpm compile`, `pnpm test`, `pnpm build`, `pnpm e2e`), and writes `openspec/changes/<change>/review.md` with findings by severity. It never edits code; fixes are a separate apply pass, then the review runs again as a new round. Coding rules stay in `docs/ai-rules/`.
 
 ### Spec naming
 

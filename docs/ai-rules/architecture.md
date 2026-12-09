@@ -135,3 +135,7 @@ One-time secrets (user tokens, client secrets, admin passcodes) are returned onl
 - Projects: `desktop` (1280 × 800) and `phone` (390 × 844, touch) run `e2e/specs/`; `smoke` runs `e2e/smoke/` read-only against a demo-seeded API (`E2E_SMOKE=1`, `E2E_API_URL`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSCODE`).
 - `@screens` tests run only with `E2E_SCREENS=1` inside Docker (`scripts/e2e-docker.sh`). Emoji grids and secrets are masked in baselines.
 - `expectNoSeriousA11yIssues` (`e2e/support/axe.ts`) runs axe with the WCAG 2.1 A/AA rules and fails on serious or critical violations.
+
+## Spec-driven review
+
+Between apply and archive, `/openspec-review-change` (`.agents/skills/openspec-review-change/`, linked from `.claude/skills/`) reviews a change's code against its spec and these rules. It runs the gates, builds a requirement-coverage table, and writes `openspec/changes/<change>/review.md` (shape in the skill's `template.md`): verdict, gates, findings (High/Medium/Low, each with a place and proof), coverage, unticked tasks, drift and **Blocked on API** items. It never edits code; later rounds are appended to the same file. A change is archived only after a Pass verdict. The gate is prompt-level: `openspec/config.yaml` (`operations.archive.guidance`) tells the archive step to check it.

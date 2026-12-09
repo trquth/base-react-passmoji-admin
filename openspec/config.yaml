@@ -37,3 +37,11 @@ context: |
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+
+operations:
+  apply:
+    guidance:
+      - When all tasks are done, suggest running openspec-review-change before archiving.
+  archive:
+    guidance:
+      - Before archiving, read openspec/changes/<change>/review.md. If it is missing, its latest verdict is Changes requested, or any High or Medium finding is open, stop and tell the user to run openspec-review-change first.
