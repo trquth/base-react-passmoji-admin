@@ -17,3 +17,10 @@
 - [ ] 3.1 Compare with Users boards 1 to 8 at 1280px and 390px against the demo-seeded API
 - [ ] 3.2 Confirm no token reaches storage, stores or the URL (DevTools Application tab)
 - [ ] 3.3 Update `architecture.md` if the routes or shapes differ
+
+## 4. Design sync (12-08)
+
+- [ ] 4.1 Revoked row shows the masked token with no note; masked token 18px / letter-spacing 2 (16px in the revoke dialog)
+- [ ] 4.2 Tinted count pill on the active filter
+- [ ] 4.3 App chips and checkboxes from `GET /admin/apps/options`
+- [ ] 4.4 Skip `GET /admin/token-log` for the Admin role and show "Hidden" (Blocked on API)

@@ -1,34 +1,40 @@
 # Passmoji Admin
 
-Admin console for Passmoji (emoji-token sign-in). Specs live in `openspec/changes/`; project rules in `AGENTS.md` and `docs/ai-rules/`.
+Admin console for Passmoji (emoji-passcode sign-in). Specs live in `openspec/changes/`; project rules in `AGENTS.md` and `docs/ai-rules/`.
 
-> **Being rebuilt.** The specs were rewritten (12-26) for the stack and layout of `base-react-piclingo-admin` (pnpm 12, React 19, Tailwind v4, shadcn). The first change, `feat-design-system-12-26`, replaces the code below and this README. Until then the commands below run the previous build (npm, React 18).
+> **Being rebuilt.** The scaffold (pnpm 12, React 19, Vite 7, Tailwind v4 packages, shadcn config) follows `base-react-piclingo-admin`. Screens arrive one OpenSpec change at a time, starting with `feat-design-system-12-26`; for now the app shows a placeholder page.
+
+## Run
+
+Needs Node from `.nvmrc` and pnpm 12.
 
 ```
-npm install
-npm run dev          # http://localhost:5173, talks to the Passmoji API
-npm test             # vitest (component + unit)
-npm run e2e          # Playwright + axe on the mock (uses local Chrome)
-npm run e2e:live     # Playwright against a running API (see below)
-npm run build        # typecheck + production build
+pnpm install
+pnpm start           # http://localhost:5173 (dev mode); `pnpm run-prod` uses prod mode
+pnpm compile         # typecheck
+pnpm test            # vitest
+pnpm build           # typecheck + tests + production build into dist/
+pnpm preview         # build, then serve dist/ on :4173
+pnpm manage          # interactive menu for the scripts above
 ```
+
+Environment: `.env` holds the defaults (`VITE_ENV`, `VITE_APP_NAME`, `VITE_API_URL=/api`); override per mode in `.env.dev.local` / `.env.prod.local` (git-ignored).
 
 ## Backend
 
-By default the app calls the Passmoji API (`base-nestjs-passmoji-api`) under `/api`. The dev server proxies
-`/api` to `http://localhost:3000`; set `VITE_API_PROXY` to use another address.
-
-Start the API with demo data that matches this admin:
+The app calls the Passmoji API (`../base-nestjs-passmoji-api`) under `/api`. The dev server proxies `/api` to `http://localhost:3000`; set `VITE_API_PROXY` to use another address. There are no mock repositories: run the API to use the app.
 
 ```
-SEED_DEMO=true JWT_SECRET=<32+ chars> ADMIN_PASSCODE=<20 emojis> PORT=3000 pnpm start
+cp .env.example .env   # in ../base-nestjs-passmoji-api: set DATABASE_URL and JWT_SECRET, keep SEED_DEMO=true
+pnpm start:dev         # http://localhost:3000/api
 ```
 
-Demo admin passcode: `🚀🍉🔑🌙🐢🎈🌻🍎⚓🔔🍒🌈🐶🧊🎵🍋🌵⭐🚲🍄`
+Demo Owner (from `SEED_DEMO`): `admin@example.com` with `🚀🍉🔑🌙🐢🎈🌻🍎⚓🔔🍒🌈🐶🧊🎵🍋🌵⭐🚲🍄`. Without demo data, make the first owner with `pnpm db:create-admin --name <name> --email <email>` in the API, which prints the passcode once.
 
-No API? Run on the in-memory mock instead: `VITE_USE_MOCK=1 npm run dev` (data resets on reload).
+- Production: add the admin's origin to the API's `CORS_ORIGINS`, or serve the admin and `/api` from one origin (reverse proxy).
 
-- Admin sign-in: `/login`. End-user sign-in for an app: `/login?app=<clientId>`, for example `pm_lexigram990_2c8e04` from the demo data.
-- Live tests: `API_URL=http://localhost:3000 npm run e2e:live` (needs the demo-seeded API; it changes and restores some settings and leaves a few test users and IPs behind).
-- Production: the API does not enable CORS, so serve the admin and `/api` from one origin (reverse proxy) or enable CORS on the API.
-- Structure and conventions: `docs/ai-rules/architecture.md`.
+## Deploy (Cloudflare Pages)
+
+`pnpm deploy` (production, branch `main`) and `pnpm deploy-dev` (preview branch `dev`) publish `dist/` with Wrangler. `pnpm release` bumps the version and pushes a `v*` tag; CI (`.github/workflows/ci.yml`) then typechecks, tests, builds and deploys, and posts to Telegram. Repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optionally `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+
+Structure and conventions: `docs/ai-rules/architecture.md`.

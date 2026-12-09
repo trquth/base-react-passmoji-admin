@@ -1,21 +1,41 @@
 ## ADDED Requirements
 
-### Requirement: API errors
-The system SHALL turn every failed call into one error with the API's `code`, its `message` (plain copy, safe to show), and `attemptsLeft` and `retryAfterSeconds` when present. A call with no answer SHALL become code `NETWORK` with "Could not reach Passmoji. Check your connection and try again." Code branches on `code` only.
+### Requirement: API responses and errors
+The system SHALL read every success as the envelope `{success: true, data, message, meta?, timestamp}` and hand callers `data` (a 204 has no body). It SHALL turn every failure into one error with the API's `code`, `message` (plain copy, safe to show), `details`, `attemptsLeft` and `retryAfterSeconds` when present, and code branches on `code` only (API sync 12-08).
+
+#### Scenario: Failure shape and codes
+- **WHEN** a call answers `{success: false, error: {code, message, details?, ...extra}, timestamp}`
+- **THEN** the caller gets `code` (one of `VALIDATION_ERROR`, `UNAUTHORIZED`, `FORBIDDEN`, `ADMIN_ROLE_REQUIRED`, `NOT_FOUND`, `ADMIN_NOT_FOUND`, `UNPROCESSABLE`, `EMAIL_TAKEN`, `CANNOT_REMOVE_SELF`, `INVALID_CREDENTIALS`, `TOO_MANY_ATTEMPTS`, `MAIL_FAILED`, `SERVICE_UNAVAILABLE`, `INTERNAL_ERROR`), `message`, `details` (`[{field, issue}]`) and the extras
+
+#### Scenario: Success
+- **WHEN** `GET /admin/settings` answers `{success: true, data: {tokenLifetime: "1h", …}}`
+- **THEN** the caller gets the settings object itself
 
 #### Scenario: Business error
 - **WHEN** `POST /admin/users` answers 422 `UNPROCESSABLE` "A user with this email already exists."
 - **THEN** the caller gets that code and message
+
+#### Scenario: Validation details
+- **WHEN** `POST /admin/users` answers 422 `VALIDATION_ERROR` with `details` for `name` and `email`
+- **THEN** the caller gets both details, and the form shows the first one in the design's order
+
+#### Scenario: Wrong role
+- **WHEN** any call answers 403 `ADMIN_ROLE_REQUIRED`
+- **THEN** the session is kept and the page shows `admin-accounts`' "can't open" state
 
 #### Scenario: No connection
 - **WHEN** the API cannot be reached
 - **THEN** the caller gets `NETWORK` and the message above
 
 ### Requirement: Admin sign-in
-The system SHALL sign an admin in with `POST /auth/admin/signin {passcode}`, where the passcode is read as 20 emojis (spaces and VS16 removed, see `design-system`). Nothing is sent while the passcode is empty. On success it SHALL keep `{token, expiresAt}` and send the admin to the page they first asked for, or `/users`.
+The system SHALL sign an admin in with `POST /auth/admin/signin {email, passcode}`, where the passcode is read as 20 emojis (spaces and VS16 removed, see `design-system`). Nothing is sent while the email is invalid or the passcode is empty. On success it SHALL keep the session, put the returned admin in `auth.store`, and send the admin to the page they first asked for, or `/users` (API sync 12-08).
+
+#### Scenario: Session from the answer
+- **WHEN** the API answers `{accessToken, expiresIn: 43200, admin: {id, name, email, role}}`
+- **THEN** the session is `{accessToken, expiresAt}` with `expiresAt` = now + 12 hours, and `auth.store` holds the admin
 
 #### Scenario: Correct passcode
-- **WHEN** the demo admin passcode is submitted
+- **WHEN** an admin's email and passcode are submitted
 - **THEN** the admin lands on `/users` (or the page they asked for before signing in)
 
 #### Scenario: Wrong passcode
@@ -30,12 +50,12 @@ The system SHALL sign an admin in with `POST /auth/admin/signin {passcode}`, whe
 - **WHEN** `TOO_MANY_ATTEMPTS` comes with `retryAfterSeconds: null`
 - **THEN** the page is told sign-in is paused with no time, and to ask a Passmoji admin
 
-#### Scenario: Email, blocked on API
-- **WHEN** an admin signs in once `admin-accounts` lands on the API
-- **THEN** the request also carries their email; until then the email is checked on the page and not sent
+#### Scenario: Email in any case
+- **WHEN** the admin types their email with capitals
+- **THEN** it is sent as typed (trimmed); the API matches it ignoring case
 
 ### Requirement: Session
-The system SHALL keep the session in sessionStorage under `passmoji.session` and in memory when storage is blocked, restore it before the first render, and drop it when `expiresAt` has passed. No secret other than the access token is ever stored.
+The system SHALL keep the session in sessionStorage under `passmoji.session` and in memory when storage is blocked, restore it before the first render, and drop it when `expiresAt` has passed. No secret other than the access token is ever stored; the admin's `{id, name, email, role}` is kept in memory only and loaded again from `GET /admin/me` on restore (see `admin-accounts`).
 
 #### Scenario: Reload
 - **WHEN** a signed-in admin reloads the tab
@@ -71,7 +91,7 @@ Signing out SHALL clear the session on this device at once, then call `POST /aut
 - **THEN** the admin is still signed out on this device
 
 ### Requirement: End-user sign-in call
-The system SHALL sign an end user in to an app with `POST /auth/signin {clientId, passcode}`, without creating an admin session, and return the API's `redirectUri` and `message`.
+The system SHALL sign an end user in to an app with `POST /auth/signin {clientId, email, passcode}` (API sync 12-08), without creating an admin session, and return the API's `redirectUri` and `message`.
 
 #### Scenario: App turned off
 - **WHEN** the API answers 403 `FORBIDDEN` "Sign-in to PicLingo is turned off."

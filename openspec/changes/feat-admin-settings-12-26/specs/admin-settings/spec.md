@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Settings page
-The Settings page SHALL be titled "Settings" with "How tokens, auto-blocking and admin sign-in work, and who can open Passmoji Admin. Each section saves on its own.", load `GET /admin/settings`, and show cards (max width 880) each with its own "Save" in a footer. A card's Save is enabled only while that card has unsaved changes. Saving shows the card's loading title and toast; a failure keeps the changes and shows the API's message.
+The Settings page (Owners only, see `admin-accounts`; API sync 12-08) SHALL be titled "Settings" with "How tokens, auto-blocking and admin sign-in work, and who can open Passmoji Admin. Each section saves on its own.", load `GET /admin/settings`, and show cards (max width 880) each with its own "Save" in a footer. A card's Save is enabled only while that card has unsaved changes. A failed save keeps the changes and shows the API's message.
 
 #### Scenario: Save one card
 - **WHEN** the admin changes the token lifetime and saves
@@ -9,7 +9,7 @@ The Settings page SHALL be titled "Settings" with "How tokens, auto-blocking and
 
 #### Scenario: Nothing changed
 - **WHEN** a card has no changes
-- **THEN** its Save is disabled
+- **THEN** its Save is disabled (an addition: the boards always show it enabled; design sync 12-08)
 
 #### Scenario: Deep link
 - **WHEN** the admin follows "Edit rules" from Security
@@ -23,14 +23,18 @@ The Tokens card (`#tokens`) SHALL have "Applies to tokens generated from now on.
 - **THEN** tokens generated afterwards say "expires after 24 hours"; existing tokens keep their expiry
 
 ### Requirement: Auto-block rules card
-The Auto-block rules card (`#security`) SHALL have "Trusted IPs are never blocked. Changes apply to new failed attempts.", "Block after" (3, 5, 10 failed attempts), "Counted within" (5 min, 15 min, 1 hour), "Block for" (15 min, 1 hour, 24 hours), and the checkbox "Double the block time each time the same IP is blocked again". Saving shows "Saving rules…" and the toast "Auto-block rules saved."
+The Auto-block rules card (`#security`) SHALL have "Trusted IPs are never blocked. Changes apply to new failed attempts.", "Block after" (3, 5, 10 failed attempts), "Counted within" (5 min, 15 min, 1 hour), "Block for" (15 min, 1 hour, 24 hours), and the checkbox "Double the block time each time the same IP is blocked again". Saving sends `PUT /admin/settings/auto-block {attempts, window, block, escalate}` with "Saving rules…" and the toast "Auto-block rules saved." (API sync 12-08)
 
 #### Scenario: Saved rules reach Security
 - **WHEN** the admin saves 3 attempts
 - **THEN** the Security banner and the "Watching · n of 3" badges use 3
 
 ### Requirement: Admin account card
-The Admin account card (`#admin`) SHALL have "Only affects your own sign-in to Passmoji Admin.", "Sign out after inactivity" (15 min, 30 min, 1 hour, Never) showing the saved value, and "Admin passcode" with "Make a new admin passcode" and the hint "Your current passcode stops working once you make a new one." Saving shows "Saving settings…" and the toast "Admin account settings saved."
+The Admin account card (`#admin`) SHALL have "Only affects your own sign-in to Passmoji Admin.", "Sign out after inactivity" (15 min, 30 min, 1 hour, Never) showing the signed-in admin's own saved value (`sessionInactivity`; each admin has their own), and "Admin passcode" with "Make a new admin passcode" and the hint "Your current passcode stops working once you make a new one." Saving shows "Saving settings…" and the toast "Admin account settings saved."
+
+#### Scenario: Save inactivity
+- **WHEN** the admin saves 15 minutes
+- **THEN** `PUT /admin/settings/session {inactivity: "15m"}` is sent and only this admin's sign-out time changes (API sync 12-08)
 
 #### Scenario: Value from the API
 - **WHEN** the API's inactivity is 1 hour
@@ -49,7 +53,7 @@ The Admin account card (`#admin`) SHALL have "Only affects your own sign-in to P
 
 #### Scenario: Copy
 - **WHEN** the admin picks "Copy passcode"
-- **THEN** the toast says "Passcode copied."
+- **THEN** the toast says "Passcode copied.", or "Could not copy. Select the passcode manually." when the clipboard is not available (design sync 12-08)
 
 ### Requirement: Exact values
 The page SHALL match the Settings boards: card radius 14, padding 20, footer with a `BORDER` top rule, selects 44px.

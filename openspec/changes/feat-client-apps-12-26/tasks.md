@@ -16,3 +16,8 @@
 
 - [ ] 3.1 Compare with Apps boards 1 to 9 at 1280px and 390px against the demo-seeded API
 - [ ] 3.2 Unit test the redirect rule with `https://a.b/c`, `dicto://callback`, `http://a.b`, `javascript://x`, `file:///etc`
+
+## 4. Design sync (12-08)
+
+- [ ] 4.1 "Could not copy." toast for Client ID and secret copy failures
+- [ ] 4.2 Show the API's name-length and platform messages in the Add app alert

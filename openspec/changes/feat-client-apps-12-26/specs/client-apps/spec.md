@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Apps list
-The Apps page SHALL be titled "Supported apps" with "Apps that let people sign in with Passmoji. Turn sign-in on or off, manage keys and redirect addresses." and "+ Add app", show the summary "{n} apps · sign-in on for {x}, off for {y}", and list `GET /admin/apps` as cards in a grid (`auto-fill, minmax(340px, 1fr)`).
+The Apps page is for Owners only (see `admin-accounts`' role limits; the API answers `403 ADMIN_ROLE_REQUIRED` to other roles; API sync 12-08). It SHALL be titled "Supported apps" with "Apps that let people sign in with Passmoji. Turn sign-in on or off, manage keys and redirect addresses." and "+ Add app", show the summary "{n} apps · sign-in on for {x}, off for {y}", and list `GET /admin/apps` as cards in a grid (`auto-fill, minmax(340px, 1fr)`).
 
 #### Scenario: Card
 - **WHEN** an app is listed
@@ -13,14 +13,14 @@ The Apps page SHALL be titled "Supported apps" with "Apps that let people sign i
 
 #### Scenario: Copy Client ID
 - **WHEN** the admin copies a Client ID
-- **THEN** the toast says "Client ID copied."
+- **THEN** the toast says "Client ID copied.", or "Could not copy." when the clipboard is not available (design sync 12-08)
 
 #### Scenario: No apps
 - **WHEN** there are no apps
 - **THEN** "No apps yet", "Add your first app to let people sign in to it with a Passmoji code." and "Add app"
 
 ### Requirement: Add app
-"+ Add app" SHALL open a modal (max 480px) that checks the app in this order and shows the first problem in an amber alert: "Enter the app name.", "Use an https:// address or the app's own scheme. Plain http:// is not safe.", "Pick at least one thing the app can read." The API's messages ("An app with this name already exists.") show in the same alert.
+"+ Add app" SHALL open a modal (max 480px) that checks the app in this order and shows the first problem in an amber alert: "Enter the app name.", "Use an https:// address or the app's own scheme. Plain http:// is not safe.", "Pick at least one thing the app can read." The API's messages ("An app with this name already exists.", "Pick macOS app, Web, iOS or Android.", and its message for a name over 60 characters) show in the same alert (API sync 12-08).
 
 #### Scenario: Fields
 - **WHEN** the modal opens
@@ -43,7 +43,7 @@ The secret modal (max 500px) SHALL show the title ("App added · save its secret
 
 #### Scenario: Copy
 - **WHEN** the admin picks "Copy secret"
-- **THEN** the toast says "Secret copied."
+- **THEN** the toast says "Secret copied.", or "Could not copy." when the clipboard is not available (design sync 12-08)
 
 ### Requirement: New secret
 "New secret" SHALL confirm with "Make a new secret for {name}?", "The current secret stops working right away. Update {name} with the new secret or its sign-in will fail.", Cancel / navy "Make new secret". Confirming calls `POST /admin/apps/:id/secret` with "Making a new secret…" and opens the secret modal "New client secret".

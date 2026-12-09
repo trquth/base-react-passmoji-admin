@@ -1,0 +1,168 @@
+name: CI
+
+# Runs only when a version tag is pushed, e.g. `git tag v1.2.0 && git push origin v1.2.0`:
+# typecheck, unit tests, build, then deploy that build to Cloudflare Pages production.
+on:
+  push:
+    tags:
+      - "v*"
+
+# Re-pushing the same tag cancels the run still in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    # .env.*.local files are git-ignored; CI builds from .env plus these overrides.
+    # Set repository variables (Settings → Secrets and variables → Actions → Variables) to change them.
+    env:
+      VITE_ENV: prod
+      VITE_API_URL: ${{ vars.VITE_API_URL || '/api' }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm compile
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm exec vite build --mode prod
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Shows each run under the repo's Deployments, linked to the live site
+    environment:
+      name: production
+      url: https://passmoji-admin.pages.dev
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.21.1  # keep in sync with .nvmrc
+
+      - name: Check Cloudflare secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error title=Cloudflare secrets missing::Add repository secret(s):$missing — Settings → Secrets and variables → Actions → New repository secret. See README → CI and automatic deploys → One-time setup."
+            exit 1
+          fi
+          echo "Cloudflare secrets are set."
+
+      # `pages deploy` fails with "Project not found" on a new account, so create the project once
+      - name: Ensure Pages project exists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if npx --yes wrangler@4.86.0 pages project list | grep -q "passmoji-admin"; then
+            echo "Pages project exists."
+          else
+            npx --yes wrangler@4.86.0 pages project create passmoji-admin --production-branch main
+          fi
+
+      # Same Wrangler version as package.json; deploys the exact build that passed the checks
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          npx --yes wrangler@4.86.0 pages deploy dist
+          --project-name=passmoji-admin
+          --branch=main
+          --commit-hash=${{ github.sha }}
+          --commit-message="${{ github.ref_name }}"
+
+  notify:
+    name: Notify Telegram
+    needs: [verify, deploy]
+    # Runs whether the earlier jobs succeeded, failed or were cancelled
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Send Telegram message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          TAG: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::warning title=Telegram secrets missing::Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID repository secrets to get build notifications. See README → CI and automatic deploys."
+            exit 0
+          fi
+
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          if [ "$VERIFY_RESULT" = "success" ] && [ "$DEPLOY_RESULT" = "success" ]; then
+            text="✅ 🎉 <b>Build succeeded</b>"$'\n'"🧩 Project: Passmoji Admin"$'\n'"🚀 Live: https://passmoji-admin.pages.dev"
+          else
+            if [ "$VERIFY_RESULT" != "success" ]; then
+              failed="Typecheck, test and build ($VERIFY_RESULT)"
+            else
+              failed="Deploy to Cloudflare Pages ($DEPLOY_RESULT)"
+            fi
+            text="❌ 🚨 <b>Build failed</b>"$'\n'"🧩 Project: Passmoji Admin"$'\n'"💥 Job: $failed"
+          fi
+
+          text="$text"$'\n'"📦 Repo: $GITHUB_REPOSITORY"$'\n'"🏷️ Tag: $TAG"$'\n'"👤 By: $ACTOR"$'\n'"🔗 <a href=\"$run_url\">View run</a>"
+
+          # A failed notification must never fail the release
+          curl --silent --show-error --fail \
+            --request POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "parse_mode=HTML" \
+            --data-urlencode "disable_web_page_preview=true" \
+            --data-urlencode "text=${text}" > /dev/null \
+            || echo "::warning title=Telegram notification failed::Check the bot token and chat ID."

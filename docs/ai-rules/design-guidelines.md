@@ -10,7 +10,7 @@ Where a board hard-codes a number the API or Settings own ("paused for 15 minute
 - Plain, short, sentence-case copy. "Token" for a user's code in the admin, "passcode" on the sign-in page and for admins.
 - Every list has loading, empty and no-results states. Every action that calls the API shows the shared loading modal while it runs; small waits use a button spinner.
 - Destructive or hard-to-undo actions confirm first in a `role="alertdialog"` modal that says exactly what will happen, with the action button in red (navy when it isn't destructive, such as "Make new secret").
-- One-time secrets are shown once in a modal with Copy and a primary "I saved it" (or "Send by email"), and never again.
+- One-time secrets are shown once in a modal with Copy and a primary "I saved it" (or "Send by email"), and never again. Token and client-secret modals have an X; admin-passcode modals have none.
 
 ## Color Tokens
 
@@ -33,8 +33,8 @@ Where a board hard-codes a number the API or Settings own ("paused for 15 minute
 | Disabled app tile / switch off track | `DISABLED_TILE` / `SWITCH_OFF` | `#8A919E` / `#B8BEC8` |
 | Sidebar link text / sidebar small text | `SIDEBAR_TEXT` / `SIDEBAR_MUTED` | `#C9D4E3` / `#AFC0D6` |
 | Success (active, verified, trusted) | `SUCCESS` on `SUCCESS_SOFT` | `#116B3D` on `#E6F4EC` |
-| Warning (expiring, watching, error alerts in forms) | `WARNING` on `WARNING_SOFT` | `#A15C07` on `#FDF3E2` |
-| Danger (revoke, block, remove) | `DANGER` on `DANGER_SOFT`; outline border `DANGER_LINE` | `#B42318` on `#FDECEA`; `#F1C4BF` |
+| Warning (expiring, watching, error alerts in Add user, Add app and Trust an IP) | `WARNING` on `WARNING_SOFT` | `#A15C07` on `#FDF3E2` |
+| Danger (revoke, block, remove; error alerts in the admin-account modals and on sign-in) | `DANGER` on `DANGER_SOFT`; outline border `DANGER_LINE` | `#B42318` on `#FDECEA`; `#F1C4BF` |
 | Toast check icon | `TOAST_CHECK` | `#7FD3A6` |
 | Illustration accents | `ILLUSTRATION` / `ILLUSTRATION_SOFT` | `#8FB0D6` / `#DCE5F0` |
 | Modal scrim | `SCRIM` | `rgba(18,21,28,0.55)` |
@@ -91,7 +91,7 @@ Feather-style strokes from `lucide-react`, 24 viewBox, stroke 2, drawn at 16–2
 
 ## Shell
 
-240px sticky sidebar, full height, `ACCENT_DEEP`, padding 20 / 14: logo 36px + "Passmoji **Admin**"; `<nav aria-label="Admin sections">` with Users, Apps, Security, Settings (44px links, radius 10, 18px icon; current link `aria-current="page"`, `rgba(255,255,255,0.14)` fill, white 600; hover `rgba(255,255,255,0.08)`); a footer above a `rgba(255,255,255,0.14)` rule with the 32px avatar, admin name, a 44px icon-only Sign out button and "Passmoji v{version}" in mono 12. No top bar on desktop. At 760px and under the sidebar becomes a static top bar: nav in a wrapping row, footer to the right, name and version hidden; tables scroll sideways (Users min-width 900, Security 980, Admins 620).
+240px sticky sidebar, full height, `ACCENT_DEEP`, padding 20 / 14: logo 36px + "Passmoji **Admin**"; `<nav aria-label="Admin sections">` with Users, Apps, Security, Settings (an Admin-role account sees only Users) (44px links, radius 10, 18px icon; current link `aria-current="page"`, `rgba(255,255,255,0.14)` fill, white 600; hover `rgba(255,255,255,0.08)`); a footer above a `rgba(255,255,255,0.14)` rule with the 32px avatar, admin name, a 44px icon-only Sign out button and "Passmoji v{version}" in mono 12. No top bar on desktop. At 760px and under the sidebar becomes a static top bar: nav in a wrapping row, footer to the right, name and version hidden; tables scroll sideways (Users min-width 900, Security 980, Admins 620).
 
 Page top: h1 + one sentence on the left, the primary action on the right.
 

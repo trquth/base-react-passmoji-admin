@@ -15,3 +15,8 @@
 
 - [ ] 3.1 Compare with Settings boards 1 to 3 at 1280px and 390px against the demo-seeded API
 - [ ] 3.2 After a new admin passcode: this tab stays signed in, another tab is signed out on its next call
+
+## 4. Design sync (12-08)
+
+- [ ] 4.1 "Could not copy. Select the passcode manually." toast
+- [ ] 4.2 Read and save the inactivity as the signed-in admin's own value

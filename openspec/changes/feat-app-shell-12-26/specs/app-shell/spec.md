@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Sidebar
-Every signed-in page SHALL sit beside a 240px sticky, full-height sidebar on `ACCENT_DEEP` with the logo, a navigation for the four sections, and a footer with the admin, Sign out and the version.
+Every signed-in page SHALL sit beside a 240px sticky, full-height sidebar on `ACCENT_DEEP` with the logo, a navigation for the sections the admin's role may open (all four for an Owner, Users only for an Admin; see `admin-accounts`), and a footer with the admin, Sign out and the version.
 
 #### Scenario: Contents
 - **WHEN** a signed-in page opens at 1280px
@@ -15,9 +15,9 @@ Every signed-in page SHALL sit beside a 240px sticky, full-height sidebar on `AC
 - **WHEN** the app is built from version 0.3.0
 - **THEN** the footer says "Passmoji v0.3.0"
 
-#### Scenario: Admin name, blocked on API
-- **WHEN** the API cannot say who is signed in (no `GET /auth/me` yet)
-- **THEN** the footer shows "Admin" and the avatar "A"; once the API returns a name, it shows that name and its initial
+#### Scenario: Admin name
+- **WHEN** `GET /admin/me` answers with the admin's name (API sync 12-08)
+- **THEN** the footer shows that name and its initial; until it answers, it shows "Admin" and "A"
 
 ### Requirement: Page frame
 Each admin page SHALL put its content in a column of at most 1160px (Settings 880px) with padding 32/32/48 and a 20px gap, starting with `WPageHeader`: the 28/700 title and one sentence on the left, the page's primary action on the right.

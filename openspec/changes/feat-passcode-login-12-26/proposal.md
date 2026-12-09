@@ -19,5 +19,9 @@ People sign in to an app (Dicto., Lexigram990, PicLingo) and admins sign in to t
 
 - Adds `pages/login/*` (`LoginPage`, `LoginPanel`, `LoginForm`, `LoginStatus`), `LoginViewUtil` (with tests).
 - Uses `admin-auth` hooks only.
-- **Blocked on API**: the email field is checked but not sent (the API takes the passcode alone); the app's name for the chip before sign-in (no public app lookup); the pause length in a wrong-passcode answer.
+- **Blocked on API**: the app's name for the chip before sign-in (no public app lookup); the pause length in a wrong-passcode answer.
 - Open item: the "How to recover the admin passcode" link has no target in the design.
+
+## Design sync (12-08)
+
+Login boards 1 to 7 were compared with this spec: layout, copy and states already match. API sync: both sign-in calls now take the email, so it is sent in both modes and an API refusal of the email shows in its hint. The app chip lookup and the pause length stay **Blocked on API**.

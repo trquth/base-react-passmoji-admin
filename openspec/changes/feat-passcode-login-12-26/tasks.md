@@ -12,3 +12,7 @@
 
 - [ ] 2.1 Compare with Login boards 1 to 7 at 1280px and 390px (board 7 is the phone)
 - [ ] 2.2 Screen reader: alert is read on a wrong passcode, status on success; reduced motion
+
+## 3. Design sync (12-08)
+
+- [ ] 3.1 Send the email with the passcode in both modes; show an API `VALIDATION_ERROR` on email in the email hint

@@ -20,3 +20,7 @@ Admins choose how long tokens last, how auto-blocking works and when their own s
 - Adds settings DTOs, mappers (with tests), `ISettingsRepository`, `SettingsRepository`, `SettingsService`, `use-settings`, `use-settings-draft`, `use-admin-passcode`, `pages/settings/*`.
 - Uses `GET /admin/settings`, `PUT /admin/settings/tokens`, `PUT /admin/settings/auto-block`, `PUT /admin/settings/session`, `POST /admin/settings/admin-passcode`.
 - The Admins card is `admin-accounts`.
+
+## Design sync (12-08)
+
+Settings boards 1 to 3 were compared with this spec: cards, options, confirm and the passcode shown once already match. Added: the passcode copy-failure toast; the disabled-until-changed Save is kept as an addition (the boards always show it enabled). API sync: Settings is owner-only, the auto-block and session saves are named, and "Sign out after inactivity" is each admin's own value.

@@ -7,7 +7,7 @@
 - [ ] 1.3 Phone top bar at 760px and under
 - [ ] 1.4 Sign-out confirm modal and toast (calls `admin-auth`'s sign-out once it lands)
 - [ ] 1.5 Error boundary page and 404 page
-- [ ] 1.6 Admin name in the footer (Blocked on API: `GET /auth/me`; shows "Admin" until then)
+- [ ] 1.6 Admin name and initial in the footer from `GET /admin/me` ("Admin" / "A" while it loads); nav items by role
 
 ## 2. Checks
 

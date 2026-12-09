@@ -20,4 +20,8 @@ The four admin pages share one frame: the navy sidebar with the sections, the ad
 
 - Adds `pages/layout/*`, `stores/shell/shell.store.ts`, the router in `app/App.tsx`.
 - Sign-out behaviour (clearing the session, `POST /auth/signout`) belongs to `admin-auth`; until it lands the button only shows the confirm.
-- The admin's name needs `GET /auth/me`, which the API does not have: **Blocked on API**.
+- The admin's name and role come from `GET /admin/me` (`admin-accounts`).
+
+## Design sync (12-08)
+
+The shell was compared on the Users, Apps, Security and Settings boards (sidebar, footer, sign-out confirm): it matches. API sync: the admin's name is no longer blocked (`GET /admin/me`), and the nav shows only Users for the Admin role.

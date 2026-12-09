@@ -1,5 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
 node_modules
 dist
-*.local
-test-results
+dist-ssr
+dist-e2e
+dist-smoke
+
+# Playwright
 playwright-report
+test-results
+blob-report
+*.tsbuildinfo
+
+# Local env (keep .env as the template)
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# Design source snapshot (reference only)
+.design-ref
+
+# Cloudflare
+.wrangler
+
+# Personal Claude Code settings
+.claude/settings.local.json
+

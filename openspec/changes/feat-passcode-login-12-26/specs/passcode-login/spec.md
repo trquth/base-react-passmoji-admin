@@ -37,9 +37,13 @@ The form SHALL have a title, an Email field, a Passcode field that can be shown,
 - **WHEN** the visitor submits with "linh@" in Email
 - **THEN** the hint turns red with "Enter a full email address, like name@example.com.", the field gets a 2px `DANGER` border, and nothing is sent
 
-#### Scenario: Email, blocked on API
-- **WHEN** a valid email and a passcode are submitted
-- **THEN** only the passcode is sent until the API accepts an email (see `admin-auth`)
+#### Scenario: Email sent
+- **WHEN** a valid email and a passcode are submitted, in either mode
+- **THEN** both are sent (see `admin-auth`; API sync 12-08)
+
+#### Scenario: Email refused by the API
+- **WHEN** the API answers `VALIDATION_ERROR` "Enter a full email address, like name@example.com."
+- **THEN** the email hint shows that message in red as for an invalid email, and no attempt is counted
 
 #### Scenario: Submit
 - **WHEN** a valid email and a passcode are submitted

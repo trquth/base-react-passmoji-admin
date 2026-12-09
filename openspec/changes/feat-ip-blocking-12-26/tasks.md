@@ -16,3 +16,10 @@
 
 - [ ] 3.1 Compare with Security boards 1 to 5 at 1280px and 390px against the demo-seeded API
 - [ ] 3.2 Trust and unblock an IPv6 address end to end
+
+## 4. Design sync (12-08)
+
+- [ ] 4.1 Row "Trust" calls the API directly (no modal), with "Trusting IP…" and the toast
+- [ ] 4.2 Drop "Clear search" from the no-match state
+- [ ] 4.3 IP text mono 14/500; Apps tried chip 22px, radius 6
+- [ ] 4.4 Error toast and reload on 404 from unblock or remove trust

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Users list
-The Users page SHALL load `GET /admin/users?q&filter` and show a table with the columns User (36px avatar with the initial, name, email), Apps (26px outline letter chips for each allowed app, with the app's full name as tooltip and accessible name), Token, Expires, Status and Actions. While loading it shows skeleton rows; on failure, the error and a Retry button.
+The Users page SHALL load `GET /admin/users?q&filter` and show a table with the columns User (36px avatar with the initial, name, email), Apps (26px outline letter chips for each allowed app, with the app's full name as tooltip and accessible name), Token, Expires, Status and Actions. App names and letters come from `GET /admin/apps/options` (`[{id, name, letter}]`), which both roles may call (API sync 12-08). While loading it shows skeleton rows; on failure, the error and a Retry button.
 
 #### Scenario: Active token
 - **WHEN** a user has an active token with 42 minutes left
@@ -13,11 +13,15 @@ The Users page SHALL load `GET /admin/users?q&filter` and show a table with the 
 
 #### Scenario: Other states
 - **WHEN** a user has no token, a revoked token or an expired token
-- **THEN** the badge says "No token" (grey), "Revoked" (red) or "Expired" (amber), the token cell says "No token yet" or "Expired", and Expires shows "—"
+- **THEN** the badge says "No token" (grey), "Revoked" (red) or "Expired" (amber), the token cell says "No token yet", shows the masked token with no note (revoked), or says "Expired", and Expires shows "—" (design sync 12-08)
 
 #### Scenario: Masked token not known
 - **WHEN** a user has an active token that the sent log does not list
 - **THEN** the token cell says "Hidden"
+
+#### Scenario: Admin role, blocked on API
+- **WHEN** the signed-in admin has the role `admin` (`GET /admin/token-log` is owner-only and answers 403)
+- **THEN** the sent log is not asked for and every active token cell says "Hidden"; **Blocked on API** until the user list carries the masked token itself (API sync 12-08)
 
 ### Requirement: Search and filter
 The page SHALL have a search ("Search name or email") and a segmented "Filter by token" with All, Active token, No token and Revoked, each with the API's count. Searching and filtering ask the API (`q`, `filter`); search waits 250 ms after typing. "No token" also lists expired tokens.
@@ -32,7 +36,7 @@ The page SHALL have a search ("Search name or email") and a segmented "Filter by
 
 #### Scenario: No users at all
 - **WHEN** there are no users
-- **THEN** the empty state shows "No users yet" with "Add user"
+- **THEN** the empty state shows "No users yet" with "Add user" (an addition: the boards have no such state; design sync 12-08)
 
 ### Requirement: Add user
 "+ Add user" SHALL open a modal (max 460px) that checks, in this order, and shows the first problem in an amber alert: "Enter a name.", "Enter a valid email address.", "Pick at least one app." The API's own message (for example "A user with this email already exists.") shows in the same alert.
@@ -64,6 +68,10 @@ The page SHALL have a search ("Search name or email") and a segmented "Filter by
 - **WHEN** the admin picks "New token" for a user with an active token
 - **THEN** the modal shows the new token and the replaced note, and the row's expiry restarts
 
+#### Scenario: Copy
+- **WHEN** the admin picks "Copy token"
+- **THEN** the toast says "Token copied.", or "Could not copy. Select the token manually." when the clipboard is not available (see `feedback-ui`; design sync 12-08)
+
 #### Scenario: Lifetime from Settings
 - **WHEN** the token lifetime in Settings is 24 hours
 - **THEN** the modal says "expires after 24 hours"
@@ -87,8 +95,12 @@ The page SHALL have a search ("Search name or email") and a segmented "Filter by
 - **THEN** an error toast shows its message and the list reloads
 
 ### Requirement: Exact values
-The page SHALL match the Users boards: table text 14, head 600 on `TABLE_HEAD` in `INK_SOFT`, inline buttons 40px, badges 12/600 on radius 999, table min-width 900 on phones.
+The page SHALL match the Users boards: table text 14, head 600 on `TABLE_HEAD` in `INK_SOFT`, inline buttons 40px, badges 12/600 on radius 999, table min-width 900 on phones. The masked token is 18px with letter-spacing 2 in the table and 16px in the revoke dialog (design sync 12-08).
 
 #### Scenario: Pixel check
 - **WHEN** the page is compared with board "1 · Users list" at 1360px
 - **THEN** sizes, colours and copy match
+
+#### Scenario: Filter count pills
+- **WHEN** a filter is on
+- **THEN** its count pill is tinted (All `ACCENT_SOFT` / `ACCENT_DEEP`, Active token `SUCCESS_SOFT` / `SUCCESS`, No token `NEUTRAL` / `INK_SOFT`, Revoked `DANGER_SOFT` / `DANGER`), and the others are white with `INK_SOFT` text (design sync 12-08)
